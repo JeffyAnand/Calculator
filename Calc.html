@@ -1,0 +1,138 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<h1>Calculator</h1>
+<body>
+    <style>
+        h1 {
+            text-align : center;
+            font-family: 'Arial', sans-serif;
+            color : #391e56;
+        }
+        body {
+            background-color : rgb(181, 161, 241);
+        }
+        button {
+            font-size : 20px;
+            margin : 5px;
+            padding : 10px 15px;
+            font-family: 'Arial', sans-serif;
+            color: #c6c2ef;
+            background-color: #391e56;
+            border-radius: 10px;
+            border: 2px solid #aeabc7;
+        }
+        #calculator {
+            display: flex;
+            text-align: left;
+            gap: 50px;
+            font-family: 'Arial', sans-serif;
+            font-size: 24px;
+            padding : 20px 80px;
+            margin: 5px;
+        }
+        input[type="text"] {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            border: 2px solid #110958;
+            border-radius: 5px;
+            width: 80%;
+            display: block;
+            margin: 0 auto 15px;
+            box-sizing: border-box;
+        }
+        
+        #calculator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 80px;
+            margin: 5px;
+        }
+        
+        p {
+            width: 100%;
+            text-align: center;
+            margin: 0;
+        }
+        .btn {
+            display: inline-block;
+        }
+            
+        
+        #display{
+            width: 30%;
+            height: 80%;
+            
+            text-align: center;
+        }
+    </style>
+    <br>
+    <div id="calculator">
+        <input type="text" id="display">
+        <div class="btn"></div>
+        <p>        
+    
+                <button class="btn" onclick="appendValue('9')">9</button>
+                <button class="btn" onclick="clearDisplay()">C</button>
+                
+                <button class="btn" onclick="backspace()">⌫</button>
+                <button class="btn" onclick="appendValue('/')">/</button>
+                <br>
+                <button class="btn" onclick="appendValue('6')">6</button>
+                <button class="btn" onclick="appendValue('7')">7</button>
+               <button class="btn" onclick="appendValue('8')">8</button>
+               <button class="btn" onclick="appendValue('*')">*</button>
+               
+               
+               <br>
+                <button class="btn" onclick="appendValue('3')">3</button>
+                <button class="btn" onclick="appendValue('4')">4</button>
+               <button class="btn" onclick="appendValue('5')">5</button>
+               <button class="btn" onclick="appendValue('-')">-</button>     
+               
+               <br>
+               <button class="btn" onclick="appendValue('0')">0</button>
+                <button class="btn" onclick="appendValue('1')">1</button>
+               <button class="btn" onclick="appendValue('2')">2</button> 
+               <button class="btn" onclick="appendValue('+')">+</button>
+               <br>
+                <button class="btn" onclick="appendValue('(')">(</button>
+               <button class="btn" onclick="appendValue('.')">.</button>
+               <button class="btn" onclick="appendValue(')')">)</button>
+               
+               <button class="btn" onclick="calculate()">=</button>
+               
+            </p>    
+    </div>
+    <script>
+       function appendValue(value) {
+            document.getElementById('display').value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById('display').value = '';
+        }
+
+        function backspace() {
+            let display = document.getElementById('display');
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            let display = document.getElementById('display');
+            try {
+                display.value = eval(display.value);
+            } catch (e) {
+                display.value = 'Error';
+            }
+        }
+
+    </script>
+</body>
+</html>
